@@ -52,3 +52,4 @@ Number(value).toString(16).toUpperCase();
 
 export const vectorAdd = (a, b) => math.add(a, b);
 export const vectorDot = (a, b) => math.dot(a, b);
+
