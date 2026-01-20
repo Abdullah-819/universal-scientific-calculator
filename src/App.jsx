@@ -1,127 +1,126 @@
 import { useEffect, useState } from "react";
 import Display from "./components/Display";
 import ButtonGrid from "./components/ButtonGrid";
-import { evaluateExpression, setAngleMode } from "./utils/mathEngine";
+import MenuBar from "./components/MenuBar";
+import { evaluateExpression } from "./utils/mathEngine";
 
 function App() {
   const [expression, setExpression] = useState("");
   const [result, setResult] = useState("");
-  const [angleMode, setMode] = useState("DEG");
+  const [mode, setMode] = useState("Basic");
 
-  useEffect(() => {
-    setAngleMode(angleMode);
-  }, [angleMode]);
+const handleButtonClick = (value) => {
+  if (value === "AC") {
+    setExpression("");
+    setResult("");
+    return;
+  }
 
-  const handleInput = (value) => {
-    if (value === "AC") {
-      setExpression("");
-      setResult("");
+  if (value === "DEL") {
+    setExpression((p) => p.slice(0, -1));
+    return;
+  }
+
+  // BASE MODE CONVERSIONS
+  if (mode === "Base" && ["BIN", "OCT", "HEX", "DEC"].includes(value)) {
+    const n = parseInt(expression || "0", 10);
+    if (isNaN(n)) {
+      setResult("Error");
       return;
     }
 
-    if (value === "DEL") {
-      setExpression((p) => p.slice(0, -1));
-      return;
-    }
+    if (value === "BIN") setResult(n.toString(2));
+    if (value === "OCT") setResult(n.toString(8));
+    if (value === "HEX") setResult(n.toString(16).toUpperCase());
+    if (value === "DEC") setResult(n.toString(10));
+    return;
+  }
 
-if (value === "=") {
-  try {
-    if (expression.startsWith("mean(")) {
-      const nums = expression
-        .replace("mean(", "")
-        .replace(")", "")
-        .split(",")
-        .map(Number);
-      setResult(nums.reduce((a, b) => a + b, 0) / nums.length);
-      return;
-    }
+  if (value === "=") {
+    if (mode === "Stats") {
+      try {
+        if (expression.startsWith("mean(")) {
+          const nums = expression.slice(5, -1).split(",").map(Number);
+          setResult(nums.reduce((a, b) => a + b, 0) / nums.length);
+          return;
+        }
 
-    if (expression.startsWith("median(")) {
-      const nums = expression
-        .replace("median(", "")
-        .replace(")", "")
-        .split(",")
-        .map(Number)
-        .sort((a, b) => a - b);
-      const mid = Math.floor(nums.length / 2);
-      setResult(
-        nums.length % 2
-          ? nums[mid]
-          : (nums[mid - 1] + nums[mid]) / 2
-      );
-      return;
-    }
+        if (expression.startsWith("median(")) {
+          const nums = expression
+            .slice(7, -1)
+            .split(",")
+            .map(Number)
+            .sort((a, b) => a - b);
+          const mid = Math.floor(nums.length / 2);
+          setResult(
+            nums.length % 2
+              ? nums[mid]
+              : (nums[mid - 1] + nums[mid]) / 2
+          );
+          return;
+        }
 
-    if (expression.startsWith("mode(")) {
-      const nums = expression
-        .replace("mode(", "")
-        .replace(")", "")
-        .split(",")
-        .map(Number);
-      const freq = {};
-      nums.forEach((n) => (freq[n] = (freq[n] || 0) + 1));
-      setResult(
-        Object.keys(freq).reduce((a, b) =>
-          freq[a] > freq[b] ? a : b
-        )
-      );
-      return;
+        if (expression.startsWith("mode(")) {
+          const nums = expression.slice(5, -1).split(",").map(Number);
+          const freq = {};
+          nums.forEach((n) => (freq[n] = (freq[n] || 0) + 1));
+          setResult(
+            Object.keys(freq).reduce((a, b) =>
+              freq[a] > freq[b] ? a : b
+            )
+          );
+          return;
+        }
+      } catch {
+        setResult("Error");
+        return;
+      }
     }
 
     setResult(evaluateExpression(expression));
-  } catch {
-    setResult("Error");
+    return;
   }
-  return;
-}
 
+  if (mode === "Stats" && ["mean", "median", "mode"].includes(value)) {
+    setExpression(value + "(");
+    return;
+  }
 
-    if (["sin", "cos", "tan", "log", "ln"].includes(value)) {
-      setExpression((p) => p + value + "(");
-      return;
-    }
+  setExpression((p) => p + value);
+};
 
-    if (value === "π") {
-      setExpression((p) => p + "pi");
-      return;
-    }
-
-    if (value === "e") {
-      setExpression((p) => p + "e");
-      return;
-    }
-
-    setExpression((p) => p + value);
-  };
-
+  // ⌨️ KEYBOARD SUPPORT (FULL)
   useEffect(() => {
-    const onKey = (e) => {
-      if (!isNaN(e.key)) handleInput(e.key);
-      if (["+", "-", "*", "/", "%", ".", "^"].includes(e.key)) handleInput(e.key);
-      if (e.key === "Enter") handleInput("=");
-      if (e.key === "Backspace") handleInput("DEL");
-      if (e.key === "Escape") handleInput("AC");
-      if ("()[]{}".includes(e.key)) handleInput(e.key);
+   const onKeyDown = (e) => {
+  if (e.key === "Shift") return;
+
+  const k = e.key;
+      if (!isNaN(k)) handleButtonClick(k);
+      else if (["b","o","h","d"].includes(k.toLowerCase()) && mode === "Base") {
+  if (k.toLowerCase() === "b") handleButtonClick("BIN");
+  if (k.toLowerCase() === "o") handleButtonClick("OCT");
+  if (k.toLowerCase() === "h") handleButtonClick("HEX");
+  if (k.toLowerCase() === "d") handleButtonClick("DEC");
+}
+      else if ("+-*/%^.,()[]{}".includes(k)) handleButtonClick(k);
+      else if (k === "Enter") handleButtonClick("=");
+      else if (k === "Backspace") handleButtonClick("DEL");
+      else if (k === "Escape") handleButtonClick("AC");
+      else if (/[a-zA-Z]/.test(k)) {
+        setExpression((p) => p + k);
+      }
     };
 
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [expression]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [expression, mode]);
 
   return (
     <div className="app-root">
       <div className="calculator">
-        <div className="top-bar">
-          <button
-            className="mode-toggle"
-            onClick={() => setMode((m) => (m === "DEG" ? "RAD" : "DEG"))}
-          >
-            {angleMode}
-          </button>
-        </div>
-
+        <MenuBar activeMode={mode} setActiveMode={setMode} />
         <Display expression={expression} result={result} />
-        <ButtonGrid onButtonClick={handleInput} />
+        <ButtonGrid mode={mode} onButtonClick={handleButtonClick} />
       </div>
     </div>
   );
