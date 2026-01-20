@@ -1,107 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #f8fafc;
+}
+
+/* ================================
+   APP ROOT
+================================ */
+
+.app-root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ================================
+   CALCULATOR (DEFAULT = DESKTOP)
+================================ */
+
+.calculator {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================================
+   DISPLAY
+================================ */
+
 .calculator-display {
-  background-color: #0f172a;
-  color: #e5e7eb;
-  padding: 20px;
-  border-radius: 12px;
-  min-height: 120px;
+  background: #020617;
+  border-radius: 22px;
+  padding: 24px;
+  min-height: 140px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
 }
+
 .calculator-expression {
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: #94a3b8;
+  text-align: right;
   word-break: break-all;
 }
+
 .calculator-result {
-  font-size: 2rem;
+  margin-top: 10px;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 600;
-  margin-top: 8px;
   text-align: right;
+  word-break: break-all;
 }
-.calculator-container {
-  max-width: 400px;
-  margin: 60px auto;
-  padding: 10px;
+
+/* ================================
+   BUTTON AREA
+================================ */
+
+.buttons-area {
+  flex: 1;
+  margin-top: 20px;
+  overflow-y: auto;
 }
+
+/* ================================
+   GRID
+================================ */
+
 .button-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 15px;
+  gap: 14px;
 }
+
+/* ================================
+   BUTTON BASE
+================================ */
 
 .calc-btn {
-  padding: 15px;
-  font-size: 1.1rem;
+  height: 70px;
+  border-radius: 18px;
   border: none;
-  border-radius: 10px;
-  background-color: #1e293b;
-  color: #e5e7eb;
+  font-size: 1.15rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.1s ease;
-}
-
-.calc-btn:hover {
-  background-color: #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 6px 14px rgba(0,0,0,0.45);
 }
 
 .calc-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
-.calc-btn.equal {
-  background-color: #38bdf8;
-  color: #020617;
-  font-weight: bold;
-}
+/* ================================
+   VARIANTS
+================================ */
 
-.calc-btn.equal:hover {
-  background-color: #0ea5e9;
-}
-.calc-btn.operator {
-  background-color: #334155;
-}
-
-.calc-btn.control {
-  background-color: #7c2d12;
-}
-
-.calc-btn.control:hover {
-  background-color: #9a3412;
-}
-
-.calc-btn.equal {
-  background-color: #38bdf8;
-  color: #020617;
-  font-weight: bold;
-}
-
-.calc-btn.zero {
-  grid-column: span 2;
-}
+.calc-btn.operator { background: #334155; }
+.calc-btn.control  { background: #7c2d12; }
+.calc-btn.equal    { background: #38bdf8; color: #020617; }
 .calc-btn.scientific {
-  background-color: #020617;
+  background: #020617;
   border: 1px solid #334155;
   font-size: 0.95rem;
 }
-
-.calc-btn.scientific:hover {
-  background-color: #0f172a;
-}
 .calc-btn.bracket {
-  background-color: #020617;
+  background: #020617;
   border: 1px dashed #475569;
-  font-size: 0.95rem;
+}
+.calc-btn.zero {
+  grid-column: span 2;
 }
 
-.calc-btn.bracket:hover {
-  background-color: #0f172a;
-}
-.button-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 15px;
+/* ================================
+   📱 MOBILE OPTIMIZATION
+================================ */
+
+@media (max-width: 768px) {
+  .calculator {
+    padding: 14px;
+  }
+
+  .buttons-area {
+    overflow-y: auto;
+  }
+
+  .calc-btn {
+    height: 64px;
+  }
 }
