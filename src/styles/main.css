@@ -81,3 +81,12 @@
 .calc-btn.zero {
   grid-column: span 2;
 }
+.calc-btn.scientific {
+  background-color: #020617;
+  border: 1px solid #334155;
+  font-size: 0.95rem;
+}
+
+.calc-btn.scientific:hover {
+  background-color: #0f172a;
+}

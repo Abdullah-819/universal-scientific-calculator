@@ -3,11 +3,24 @@
 import Button from "./Button";
 
 const buttons = [
+  // Scientific row
+  { label: "sin", type: "scientific" },
+  { label: "cos", type: "scientific" },
+  { label: "tan", type: "scientific" },
+  { label: "log", type: "scientific" },
+
+  { label: "ln", type: "scientific" },
+  { label: "π", type: "scientific" },
+  { label: "e", type: "scientific" },
+  { label: "^", type: "operator" },
+
+  // Controls
   { label: "AC", type: "control" },
   { label: "DEL", type: "control" },
   { label: "%", type: "operator" },
   { label: "/", type: "operator" },
 
+  // Numbers
   { label: "7" },
   { label: "8" },
   { label: "9" },
