@@ -9,19 +9,23 @@ function App() {
   const [result, setResult] = useState("");
   const [mode, setMode] = useState("Basic");
 
+const operators = ["+", "-", "*", "/", "%", "^"];
+
 const handleButtonClick = (value) => {
+  // CLEAR
   if (value === "AC") {
     setExpression("");
     setResult("");
     return;
   }
 
+  // DELETE
   if (value === "DEL") {
     setExpression((p) => p.slice(0, -1));
     return;
   }
 
-  // BASE MODE CONVERSIONS
+  // BASE MODE
   if (mode === "Base" && ["BIN", "OCT", "HEX", "DEC"].includes(value)) {
     const n = parseInt(expression || "0", 10);
     if (isNaN(n)) {
@@ -36,6 +40,7 @@ const handleButtonClick = (value) => {
     return;
   }
 
+  // EQUALS
   if (value === "=") {
     if (mode === "Stats") {
       try {
@@ -81,9 +86,41 @@ const handleButtonClick = (value) => {
     return;
   }
 
+  // STATS FUNCTION BUTTONS
   if (mode === "Stats" && ["mean", "median", "mode"].includes(value)) {
     setExpression(value + "(");
     return;
+  }
+
+  // AUTO-BRACKETS
+  if (value === "(") {
+  setExpression((p) => p + "(");
+  return;
+}
+
+
+  // PREVENT INVALID START
+  if (
+    expression === "" &&
+    operators.includes(value)
+  ) {
+    return;
+  }
+
+  const lastChar = expression.slice(-1);
+
+  // PREVENT DOUBLE OPERATORS
+  if (
+    operators.includes(lastChar) &&
+    operators.includes(value)
+  ) {
+    return;
+  }
+
+  // PREVENT DOUBLE DOTS
+  if (value === ".") {
+    const lastNumber = expression.split(/[\+\-\*\/\%\^]/).pop();
+    if (lastNumber.includes(".")) return;
   }
 
   setExpression((p) => p + value);
