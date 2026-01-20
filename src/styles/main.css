@@ -22,16 +22,18 @@ body {
 .calculator {
   width: 100%;
   height: 100%;
-  padding: 12px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
 }
 
+/* ===== DISPLAY ===== */
+
 .calculator-display {
-  min-height: 110px;
-  padding: 16px;
-  border-radius: 18px;
   background: #020617;
+  border-radius: 20px;
+  padding: 18px;
+  min-height: 120px;
 }
 
 .calculator-expression {
@@ -43,41 +45,65 @@ body {
 
 .calculator-result {
   text-align: right;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 600;
   word-break: break-all;
 }
 
+/* ===== BUTTON GRID ===== */
+
 .button-grid {
+  margin-top: 12px;
   flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 56px;     /* 🔑 FIXED ROW HEIGHT */
   gap: 10px;
-  margin-top: 10px;
+  align-content: start;    /* 🔑 PREVENT STRETCH */
 }
 
+/* ===== BUTTON BASE ===== */
+
 .calc-btn {
-  height: calc((100vh - 160px) / 9);
+  width: 100%;
+  height: 100%;
   border-radius: 16px;
   border: none;
   font-size: 1rem;
   background: #1e293b;
   color: #f8fafc;
   cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 4px 10px rgba(0,0,0,0.45);
 }
 
 .calc-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
-.calc-btn.operator { background: #334155; }
-.calc-btn.control  { background: #7c2d12; }
-.calc-btn.equal    { background: #38bdf8; color: #020617; }
+/* ===== VARIANTS ===== */
+
+.calc-btn.operator {
+  background: #334155;
+}
+
+.calc-btn.control {
+  background: #7c2d12;
+}
+
+.calc-btn.equal {
+  background: #38bdf8;
+  color: #020617;
+  font-weight: 600;
+}
+
 .calc-btn.scientific {
   background: #020617;
   border: 1px solid #334155;
   font-size: 0.9rem;
 }
+
 .calc-btn.bracket {
   background: #020617;
   border: 1px dashed #475569;
@@ -85,4 +111,16 @@ body {
 
 .calc-btn.zero {
   grid-column: span 2;
+}
+
+/* ===== MOBILE TUNING ===== */
+
+@media (max-width: 768px) {
+  .button-grid {
+    grid-auto-rows: 52px;
+  }
+
+  .calc-btn {
+    font-size: 0.95rem;
+  }
 }
