@@ -1,12 +1,15 @@
-import { evaluateExpression, setAngleMode } from "./utils/mathEngine";
+import { useState } from "react";
+import Display from "./components/Display";
 
 function App() {
-  setAngleMode("DEG");
+  const [expression, setExpression] = useState("");
+  const [result, setResult] = useState("");
 
-  console.log(evaluateExpression("2 + 2"));
-  console.log(evaluateExpression("sin(30)"));
-
-  return <h1>Universal Scientific Calculator</h1>;
+  return (
+    <div className="calculator-container">
+      <Display expression={expression} result={result} />
+    </div>
+  );
 }
 
 export default App;

@@ -1,0 +1,27 @@
+.calculator-display {
+  background-color: #0f172a;
+  color: #e5e7eb;
+  padding: 20px;
+  border-radius: 12px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+.calculator-expression {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  word-break: break-all;
+}
+.calculator-result {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 8px;
+  text-align: right;
+}
+.calculator-container {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 10px;
+}
