@@ -7,26 +7,44 @@ function App() {
   const [expression, setExpression] = useState("");
   const [result, setResult] = useState("");
 
-  const handleButtonClick = (value) => {
-    if (value === "AC") {
-      setExpression("");
-      setResult("");
-      return;
-    }
+const handleButtonClick = (value) => {
+  if (value === "AC") {
+    setExpression("");
+    setResult("");
+    return;
+  }
 
-    if (value === "DEL") {
-      setExpression((prev) => prev.slice(0, -1));
-      return;
-    }
+  if (value === "DEL") {
+    setExpression((prev) => prev.slice(0, -1));
+    return;
+  }
 
-    if (value === "=") {
-      const res = evaluateExpression(expression);
-      setResult(res);
-      return;
-    }
+  if (value === "=") {
+    const res = evaluateExpression(expression);
+    setResult(res);
+    return;
+  }
 
-    setExpression((prev) => prev + value);
-  };
+  // Scientific functions
+  if (["sin", "cos", "tan", "log", "ln"].includes(value)) {
+    setExpression((prev) => prev + value + "(");
+    return;
+  }
+
+  // Constants
+  if (value === "π") {
+    setExpression((prev) => prev + "pi");
+    return;
+  }
+
+  if (value === "e") {
+    setExpression((prev) => prev + "e");
+    return;
+  }
+
+  // Brackets, numbers, operators
+  setExpression((prev) => prev + value);
+};
 
   // ⌨️ Keyboard Support
   useEffect(() => {

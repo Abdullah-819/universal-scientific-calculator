@@ -90,3 +90,18 @@
 .calc-btn.scientific:hover {
   background-color: #0f172a;
 }
+.calc-btn.bracket {
+  background-color: #020617;
+  border: 1px dashed #475569;
+  font-size: 0.95rem;
+}
+
+.calc-btn.bracket:hover {
+  background-color: #0f172a;
+}
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}

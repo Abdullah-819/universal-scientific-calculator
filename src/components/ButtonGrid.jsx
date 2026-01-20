@@ -1,54 +1,72 @@
-// src/components/ButtonGrid.jsx
-
 import Button from "./Button";
 
-const buttons = [
-  // Scientific row
-  { label: "sin", type: "scientific" },
-  { label: "cos", type: "scientific" },
-  { label: "tan", type: "scientific" },
-  { label: "log", type: "scientific" },
+const scientificButtons = [
+  "sin", "cos", "tan", "log",
+  "ln", "π", "e", "^"
+];
 
-  { label: "ln", type: "scientific" },
-  { label: "π", type: "scientific" },
-  { label: "e", type: "scientific" },
-  { label: "^", type: "operator" },
+const bracketButtons = [
+  "(", ")", "[", "]",
+  "{", "}"
+];
 
-  // Controls
-  { label: "AC", type: "control" },
-  { label: "DEL", type: "control" },
-  { label: "%", type: "operator" },
-  { label: "/", type: "operator" },
+const controlButtons = ["AC", "DEL", "%", "/"];
 
-  // Numbers
-  { label: "7" },
-  { label: "8" },
-  { label: "9" },
-  { label: "*", type: "operator" },
-
-  { label: "4" },
-  { label: "5" },
-  { label: "6" },
-  { label: "-", type: "operator" },
-
-  { label: "1" },
-  { label: "2" },
-  { label: "3" },
-  { label: "+", type: "operator" },
-
-  { label: "0", type: "zero" },
-  { label: "." },
-  { label: "=", type: "equal" },
+const numberButtons = [
+  "7", "8", "9", "*",
+  "4", "5", "6", "-",
+  "1", "2", "3", "+",
+  "0", ".", "="
 ];
 
 const ButtonGrid = ({ onButtonClick }) => {
   return (
     <div className="button-grid">
-      {buttons.map((btn, index) => (
+      
+      {/* Scientific */}
+      {scientificButtons.map((btn) => (
         <Button
-          key={index}
-          label={btn.label}
-          type={btn.type}
+          key={btn}
+          label={btn}
+          type="scientific"
+          onClick={onButtonClick}
+        />
+      ))}
+
+      {/* Brackets */}
+      {bracketButtons.map((btn) => (
+        <Button
+          key={btn}
+          label={btn}
+          type="bracket"
+          onClick={onButtonClick}
+        />
+      ))}
+
+      {/* Controls */}
+      {controlButtons.map((btn) => (
+        <Button
+          key={btn}
+          label={btn}
+          type="control"
+          onClick={onButtonClick}
+        />
+      ))}
+
+      {/* Numbers & Operators */}
+      {numberButtons.map((btn) => (
+        <Button
+          key={btn}
+          label={btn}
+          type={
+            btn === "="
+              ? "equal"
+              : btn === "0"
+              ? "zero"
+              : isNaN(btn)
+              ? "operator"
+              : "default"
+          }
           onClick={onButtonClick}
         />
       ))}
