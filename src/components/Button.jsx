@@ -1,7 +1,7 @@
-const Button = ({ label, onClick, type = "default" }) => {
+const Button = ({ label, onClick, type }) => {
   return (
     <button
-      className={`calc-btn ${type}`}
+      className={`calc-btn ${type} ${label === "0" ? "zero" : ""}`}
       onClick={() => onClick(label)}
     >
       {label}

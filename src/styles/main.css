@@ -8,107 +8,67 @@ html, body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "Segoe UI", Roboto, sans-serif;
   background: radial-gradient(circle at top, #0f172a, #020617);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #f8fafc;
+  overflow: hidden;
 }
-
-/* ================================
-   APP ROOT
-================================ */
 
 .app-root {
-  min-height: 100vh;
-  width: 100%;
+  width: 100vw;
+  height: 100vh;
 }
-
-/* ================================
-   CALCULATOR (DEFAULT = DESKTOP)
-================================ */
 
 .calculator {
   width: 100%;
-  min-height: 100vh;
-  padding: 24px;
+  height: 100%;
+  padding: 12px;
   display: flex;
   flex-direction: column;
 }
 
-/* ================================
-   DISPLAY
-================================ */
-
 .calculator-display {
+  min-height: 110px;
+  padding: 16px;
+  border-radius: 18px;
   background: #020617;
-  border-radius: 22px;
-  padding: 24px;
-  min-height: 140px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 .calculator-expression {
-  font-size: 1rem;
-  color: #94a3b8;
   text-align: right;
+  color: #94a3b8;
+  font-size: 0.95rem;
   word-break: break-all;
 }
 
 .calculator-result {
-  margin-top: 10px;
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 600;
   text-align: right;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 600;
   word-break: break-all;
 }
 
-/* ================================
-   BUTTON AREA
-================================ */
-
-.buttons-area {
-  flex: 1;
-  margin-top: 20px;
-  overflow-y: auto;
-}
-
-/* ================================
-   GRID
-================================ */
-
 .button-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 10px;
+  margin-top: 10px;
 }
 
-/* ================================
-   BUTTON BASE
-================================ */
-
 .calc-btn {
-  height: 70px;
-  border-radius: 18px;
+  height: calc((100vh - 160px) / 9);
+  border-radius: 16px;
   border: none;
-  font-size: 1.15rem;
-  font-weight: 500;
-  cursor: pointer;
+  font-size: 1rem;
   background: #1e293b;
   color: #f8fafc;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.05),
-    0 6px 14px rgba(0,0,0,0.45);
+  cursor: pointer;
 }
 
 .calc-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
-
-/* ================================
-   VARIANTS
-================================ */
 
 .calc-btn.operator { background: #334155; }
 .calc-btn.control  { background: #7c2d12; }
@@ -116,30 +76,13 @@ body {
 .calc-btn.scientific {
   background: #020617;
   border: 1px solid #334155;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 .calc-btn.bracket {
   background: #020617;
   border: 1px dashed #475569;
 }
+
 .calc-btn.zero {
   grid-column: span 2;
-}
-
-/* ================================
-   📱 MOBILE OPTIMIZATION
-================================ */
-
-@media (max-width: 768px) {
-  .calculator {
-    padding: 14px;
-  }
-
-  .buttons-area {
-    overflow-y: auto;
-  }
-
-  .calc-btn {
-    height: 64px;
-  }
 }
