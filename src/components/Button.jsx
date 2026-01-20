@@ -1,5 +1,3 @@
-// src/components/Button.jsx
-
 const Button = ({ label, onClick, type = "default" }) => {
   return (
     <button

@@ -1,10 +1,31 @@
+// src/components/ButtonGrid.jsx
+
 import Button from "./Button";
 
 const buttons = [
-  "7", "8", "9", "/",
-  "4", "5", "6", "*",
-  "1", "2", "3", "-",
-  "0", ".", "=", "+"
+  { label: "AC", type: "control" },
+  { label: "DEL", type: "control" },
+  { label: "%", type: "operator" },
+  { label: "/", type: "operator" },
+
+  { label: "7" },
+  { label: "8" },
+  { label: "9" },
+  { label: "*", type: "operator" },
+
+  { label: "4" },
+  { label: "5" },
+  { label: "6" },
+  { label: "-", type: "operator" },
+
+  { label: "1" },
+  { label: "2" },
+  { label: "3" },
+  { label: "+", type: "operator" },
+
+  { label: "0", type: "zero" },
+  { label: "." },
+  { label: "=", type: "equal" },
 ];
 
 const ButtonGrid = ({ onButtonClick }) => {
@@ -13,12 +34,13 @@ const ButtonGrid = ({ onButtonClick }) => {
       {buttons.map((btn, index) => (
         <Button
           key={index}
-          label={btn}
+          label={btn.label}
+          type={btn.type}
           onClick={onButtonClick}
-          type={btn === "=" ? "equal" : "default"}
         />
       ))}
     </div>
   );
 };
+
 export default ButtonGrid;
