@@ -172,3 +172,18 @@ body {
 .calculator-expression {
   font-family: "Sour Gummy", system-ui;
 }
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.mode-toggle {
+  background: #020617;
+  border: 1px solid #334155;
+  color: #38bdf8;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
